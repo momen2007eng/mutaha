@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>متَاهَة — حيث تضيع في الحكايات وتجد نفسك بين السطور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --card: #121418;
+      --card-hover: #171a20;
+      --text: #e6e3dc;
+      --muted: #9e988e;
+      --accent: #a63a2b;
+      --accent-hover: #c24533;
+      --border: #242830;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      line-height: 1.8;
+      min-height: 100vh;
+      padding: 40px 20px 80px;
+      background-image: radial-gradient(circle at top center, rgba(166, 58, 43, 0.09), transparent 60%);
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .site-header {
+      text-align: center;
+      padding-bottom: 34px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-subtitle { color: var(--accent); font-size: 0.9rem; margin-bottom: 8px; }
+    .site-title { font-family: 'Amiri', serif; font-size: 2.7rem; font-weight: 700; margin-bottom: 10px; }
+    .site-desc { color: var(--muted); max-width: 600px; margin: 0 auto; font-size: 1rem; }
+
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .work-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .cover-wrapper {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0d0f13;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .cover-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 18px;
+      background: radial-gradient(circle at top, rgba(166, 58, 43, 0.28), #0d0f13 75%);
+    }
+
+    .work-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+
+    .badge {
+      background: rgba(166, 58, 43, 0.14);
+      color: #e07a6b;
+      border: 1px solid rgba(166, 58, 43, 0.35);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    .work-title { font-family: 'Amiri', serif; font-size: 2.1rem; margin-bottom: 10px; }
+    .work-synopsis { color: var(--muted); font-size: 0.98rem; margin-bottom: 20px; line-height: 1.85; }
+    .actions { margin-bottom: 22px; }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .chapters-list { border-top: 1px solid var(--border); padding-top: 16px; }
+    .chapters-title { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; }
+
+    .chapter-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0e1013;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .chapter-item:hover { border-color: var(--accent); background: var(--card-hover); }
+    .chapter-item span.arrow { color: var(--accent); font-weight: 700; }
+    .chapter-item.locked { opacity: 0.5; pointer-events: none; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .work-card { grid-template-columns: 1fr; padding: 22px 18px; }
+      .cover-wrapper { max-width: 210px; margin: 0 auto; }
+      .site-title { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="site-subtitle">مساحة للكتابة والسرد</div>
+     <h1 class="site-title">متَاهَة</h1>
+   <div class="site-subtitle">حيث تضيع في الحكايات وتجد نفسك بين السطور.</div>
+
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" onclick="filterWorks('all', this)">الكل</button>
+      <button type="button" class="filter-btn" onclick="filterWorks('dark-fantasy', this)">دارك فانتازيا</button>
+      <button type="button" class="filter-btn" onclick="filterWorks('psychological', this)">خيال نفسي</button>
+      <button type="button" class="filter-btn" onclick="filterWorks('other', this)">تصنيفات أخرى</button>
+    </div>
+
+    <section class="work-card" data-category="dark-fantasy">
+      <div class="cover-wrapper">
+        <img
+          src="حلم الصياد/images/4914.png"
+          alt="غلاف رواية حلم الصياد"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="cover-fallback" style="display: none;">
+          <strong>حلم الصياد</strong>
+        </div>
+      </div>
+
+      <div class="work-details">
+        <div class="work-meta">
+          <span class="badge">دارك فانتازيا</span>
+          <span class="badge">مستمرة</span>
+        </div>
+
+        <h2 class="work-title">حلم الصياد</h2>
+        <p class="work-synopsis">
+          في أعماق غابة "عين القمر" حيث لا تشرق الشمس ويتنفس الرعب في الظلام، يجد فتى تائه نفسه مجبراً على أن يصبح تلميذاً لصياد غامض لا يعترف بالرحمة... فهل ينجو من وحوش الغابة أم من دروس معلمه؟
+        </p>
+
+        <div class="actions">
+       <p class="work-synopsis">
+    <div class="actions">
+      <a href="%D8%AD%D9%84%D9%85%20%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D8%AF/index.html" class="btn-primary">عرض الفصول</a>
+    </div>
+  </a>
+</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <section class="work-card" data-category="psychological">
+  <div class="cover-wrapper">
+    <img
+      src="ahlam/images/cover.jpg"
+      alt="غلاف رواية أحلام: نحت الكوابيس المكررة"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    />
+    <div class="cover-fallback" style="display: none;">
+      <strong>أحلام: نحت الكوابيس المكررة</strong>
+    </div>
+  </div>
+
+  <div class="work-details">
+    <div class="work-meta">
+      <span class="badge">"رعب نفسي</span>
+      <span class="badge">مستمرة</span>
+    </div>
+
+    <h2 class="work-title">أحلام: نحت الكوابيس المكررة</h2>
+<p class="work-synopsis">
+  في ممرّات لا تشبه ما يتركه النهار خلفه، يبدأ زين بالانتباه إلى تفاصيل تتكرر وكأنها تراقبه... وكلما حاول الاستيقاظ، يجد أن الحدود بين الحلم والواقع أرقّ مما ظن.
+</p>
+
+    <div class="actions">
+      <a href="ahlam/chapter-1.html" class="btn-primary">قراءة الفصل الأول</a>
+    </div>
+
+    <div class="chapters-list">
+      <div class="chapters-title">الفصول المتاحة:</div>
+      <a href="ahlam/chapter-1.html" class="chapter-item">
+        <span>الفصل الأول: عتبة الرماد</span>
+        <span class="arrow">اقرأ ←</span>
+      </a>
+      <div class="chapter-item locked">
+        <span>الفصل الثاني: قريباً...</span>
+        <span>قيد الكتابة</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <script>
+    function filterWorks(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.work-card').forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        card.classList.toggle('hidden', !(category === 'all' || cardCat === category));
+      });
+    }
+  </script>
+</body>
+</html>

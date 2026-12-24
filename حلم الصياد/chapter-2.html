@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حلم الصياد — الفصل الثاني: أنياب في الظلام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --card: #121418;
+      --text: #e6e3dc;
+      --muted: #9e988e;
+      --accent: #a63a2b;
+      --border: #242830;
+      --font-scale: 1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Amiri', serif;
+      line-height: 2.08;
+      min-height: 100vh;
+      padding: 36px 18px 90px;
+      background-image: radial-gradient(circle at top center, rgba(166, 58, 43, 0.08), transparent 55%);
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 100;
+      transition: width 0.12s ease-out;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .series-tag {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .chapter-title {
+      font-size: 1.3rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .controls button,
+    .controls a {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .controls a.primary {
+      border-color: var(--accent);
+    }
+
+    .controls button:hover,
+    .controls a:hover {
+      border-color: var(--accent);
+      background: #181b21;
+    }
+
+    .reader-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 34px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+    }
+
+    .chapter-text p {
+      font-size: calc(1.32rem * var(--font-scale));
+      margin-bottom: 1.3em;
+      text-align: justify;
+    }
+
+    .chapter-text p.dialogue {
+      color: #f4efe6;
+      border-right: 2px solid var(--accent);
+      padding-right: 14px;
+    }
+
+    .chapter-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+      .reader-box {
+        padding: 24px 18px;
+      }
+
+      h1 {
+        font-size: 1.85rem;
+      }
+
+      .chapter-title {
+        font-size: 1.1rem;
+      }
+
+      .chapter-text p {
+        font-size: calc(1.18rem * var(--font-scale));
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="container">
+    <header>
+      <div class="series-tag">غابة عين القمر • Low Dark Fantasy</div>
+      <h1>حلم الصياد</h1>
+      <div class="chapter-title">الفصل الثاني: أنياب في الظلام</div>
+    </header>
+
+    <div class="controls" aria-label="إعدادات القراءة">
+      <a class="primary" href="../index.html">← العودة للرئيسية</a>
+      <a href="chapter-1.html">الفصل الأول</a>
+      <button type="button" onclick="changeFontSize(0.08)">تكبير الخط (A+)</button>
+      <button type="button" onclick="changeFontSize(-0.08)">تصغير الخط (A-)</button>
+      <button type="button" onclick="resetFontSize()">الافتراضي</button>
+    </div>
+
+    <main class="reader-box">
+      <article id="chapter-content" class="chapter-text">
+        <p class="dialogue">— "درسُك الأول... الصيادُ المحترف لا يثق حتى بما تراه عينان."</p>
+
+        <p>تجمّدت الدماء في عروق الفتى، وشعر بضآلته الشديدة أمام هذا الصياد الذي يقف أمامه كالجدار الصلب، يقرأ أفكاره ومخططاته ككتابٍ مفتوح. وقبل أن ينطق بكلمة واحدة لتبرير حركته، انشقَّ سكونُ الليل عن صوتِ تكسُّرٍ عنيفٍ للأغصان، يتبعه عواءٌ جماعيٌّ مرعب اهتزت له أركان الغابة، وجعل الطيور الليلية تفزع من قمم الأشجار العملاقة.</p>
+
+        <p>تقلصت عينا زيرو الحادتان، وتغيرت وقفته بلمح البصر لتصبح وقفة قتالٍ حذر. لم يبدُ عليه أي ارتباك، بل التفت ببطء نحو عتمة الغابة التي بدأت تلمع بين أشجارها عشراتُ الأعين الصفراء المتقدة، وقال بنبرة جافة تمازجت معها سخريةٌ خفيفة:</p>
+
+        <p class="dialogue">— "وصل الضيوف... والظاهر أنهم يتضورون جوعاً."</p>
+
+        <p>انطلقت من بين الأشجار ثلاثة ظلالٍ ضخمة؛ مستذئبون تفوح منهم رائحة الدم والموت، ومخالبهم الطويلة تشق التراب والأوراق الجافة.</p>
+
+        <p>في تلك اللحظة الخاطفة، مدّ زيرو يده واستلّ سيفاً عادياً قصيراً كان يثبته على جانب حزامه، وألقاه بقسوة ليستقر النصل غارساً في التراب عند قدمي الفتى المرتعد، وصاح به بنبرة أمرٍ صارمة:</p>
+
+        <p class="dialogue">— "امسكه! إن كنتَ تريد العيش، فدافع عن نفسك."</p>
+
+        <p>لم ينتظر زيرو إجابة الفتى؛ بل سحب سيفه المنشاري الثقيل الذي أحدث صوتاً معدنياً حاداً، وانطلق ليقطع طريق اثنين من المستذئبين.</p>
+
+        <p>لكن الوحش الثالث استغل الفرصة، وتجاوز اشتباك زيرو بلمح البصر، متوجهاً بأنيابه المكشوفة ومخالبه المشرعة نحو الصيد الأسهل... نحو الفتى المحاصر عند جدار الكوخ!</p>
+
+        <p>نزل الرعب على الفتى، لكن غريزة البقاء اشتعلت في داخله. امتدت يده المرتجفة إلى مقبض السيف العادي، وسحبه بقوة من الأرض. كان وزن السيف أثقل مما اعتاد عليه، لكنه رفعه بمحاولة يائسة للهجوم.</p>
+
+        <p>قفز المستذئب في الهواء مستهدفاً عنقه. لوّح الفتى بالسيف نحو الأعلى، لكن حركته كانت بطيئة للغاية مقارنة بالمفترس.</p>
+
+        <p>ارتطم النصل بمخلب المستذئب الأوسط برنة معدنية حادة. أدى ثقل ضربة الوحش إلى ارتداد السيف نحو الخلف ليصطدم بصدر الفتى، مجبراً إياه على التراجع باختلال حتى ارتطم بقوة بجدار الكوخ الخشبي.</p>
+
+        <p>تخدرت يد الفتى من قوة الارتداد، وانخفضت الأنياب الملطخة باللعاب المالح صوب عنقه للإجهاز عليه. في جزءٍ من الثانية، لم يحاول الفتى رفع السيف المجهد؛ بل انزلق بجسده النحيل سفلياً على التراب، متفادياً العضة القاتلة بفارق إنشات!</p>
+
+        <p>ارتطمت مخالب المستذئب بالألواح الخشبية خلفه وتعلقت بها. استغل الفتى هذا الالتصاق المؤقت، وأمسك السيف بيديه الاثنين معاً، وبذل كل ما تبقى لديه من قوة ليغرس نصل السيف في مفصل ركبة الوحش الخلفية!</p>
+
+        <p>تعالت صرخة ألم مدوية من المستذئب وهو يترنح بساقٍ مكسورة، قبل أن يجهز عليه زيرو بضربة خاطفة أنهت القتال.</p>
+
+        <p>تداعت جثث الوحوش على التراب، وساد الصمت أرجاء المكان مجدداً مع تراجع الظلام.</p>
+
+        <p>أنار الصباح أرجاء غابة "عين القمر"... صباحٌ بلا شمس، لا يزحف فيه النور بل يحلّ بدلاً منه ضبابٌ رماديٌّ خانق، يلف جذوع الأشجار العملاقة كالأكفان، ويحجب الرؤية إلا عن المدى القريب.</p>
+
+        <p>كان زيرو يجلس عند عتبة الكوخ، ينظف نصل سيفه الثقيل بقطعة قماش خشنة برود تام، بينما كان الفتى يجلس على جذع شجرة قريب، يربط ضمادة بدائية حول يده التي تخدرت من مواجهة البارحة.</p>
+
+        <p>نظر الفتى نحو الضباب الخانق، ثم التفت إلى زيرو متسائلاً بصوتٍ تحمل نبرته حيرة كتمها طوال الليل:</p>
+
+        <p class="dialogue">— "لقد قلتَ لي البارحة إن الصيد قدرٌ... وأن الصياد حبيس هذا القدر. ما معنى هذا؟"</p>
+
+        <p>لم يتوقف زيرو عن مسح السيف، بل أجاب بنبرة جافة دون أن يرفع رأسه:</p>
+
+        <p class="dialogue">— "تسأل عما هو واضح... ليكون في علمك، الصيد ليس شيئاً يمكنك رفضه أو الهروب منه. الصيد هو حياة."</p>
+
+        <p>عقد الفتى حاجبيه واستند بظهره إلى الخشب:</p>
+
+        <p class="dialogue">— "ولماذا أنا؟"</p>
+
+        <p class="dialogue">— "لا أعلم." ردّ زيرو ببرود حاد.</p>
+
+        <p>اتسعت عينا الفتى باستنكار:</p>
+
+        <p class="dialogue">— "أنت صياد... كيف لك ألا تعلم؟!"</p>
+
+        <p>توقف زيرو عن الحركة للحظة، ثم رفع عينيه الباردتين وشخص بهما نحو الفتى قائلاً:</p>
+
+        <p class="dialogue">— "الصياد حُتّم عليه أن يصطاد الكائنات التي تقبع في هذه الغابة وباقي الغابات... ولهذا السبب نحن مختلفون عن البشر الطبيعيين، ونحن من توجب عليهم تحمل هذه المهمة."</p>
+
+        <p>ساد صمتٌ قصير تخلله صوت هبوب الريح بين الأشجار، قبل أن يسأل الفتى باهتمام:</p>
+
+        <p class="dialogue">— "وهنالك ما يميزنا؟ مثل ماذا؟"</p>
+
+        <p>أعاد زيرو السيف إلى غمده بصوت معدني حاسم، وأردف:</p>
+
+        <p class="dialogue">— "قوى أكبر، ذكاءٌ أعلى، تأقلمٌ سريع، وقدرةٌ على قتل واصطياد الوحوش القابعة هنا."</p>
+
+        <p>ارتسمت ابتسامة خفيفة وساخرة على شفتي الفتى وهو يعتدل في جلسته:</p>
+
+        <p class="dialogue">— "نحن في قمة الهرم الغذائي إذاً؟"</p>
+
+        <p>تجمّدت ملامح زيرو، وانخفضت نبرة صوته لتصبح ثقيلة، تنبئ بمرارة ماضٍ مظلم:</p>
+
+        <p class="dialogue">— "هذا ما كان يعتقده الجميع... حتى حلت تلك الليلة."</p>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    let currentScale = 1;
+
+    function changeFontSize(delta) {
+      currentScale = Math.min(1.45, Math.max(0.85, +(currentScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", currentScale);
+    }
+
+    function resetFontSize() {
+      currentScale = 1;
+      document.documentElement.style.setProperty("--font-scale", 1);
+    }
+
+    window.addEventListener("scroll", () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById("progress-bar").style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+    });
+  </script>
+</body>
+</html>
